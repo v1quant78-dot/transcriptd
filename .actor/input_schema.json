@@ -1,0 +1,37 @@
+{
+  "title": "transcriptd input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "videos": {
+      "title": "Videos",
+      "type": "array",
+      "description": "YouTube URLs or 11-char video IDs",
+      "editor": "stringList",
+      "prefill": ["https://www.youtube.com/watch?v=jNQXAC9IVRw"]
+    },
+    "format": {
+      "title": "Format",
+      "type": "string",
+      "editor": "select",
+      "enum": ["json", "text", "srt"],
+      "default": "json",
+      "description": "json = segments with timestamps; text = plain transcript; srt = subtitle file"
+    },
+    "lang": {
+      "title": "Language",
+      "type": "string",
+      "editor": "textfield",
+      "default": "en",
+      "description": "Caption language (manual preferred, auto fallback)"
+    },
+    "useResidentialProxy": {
+      "title": "Use residential proxy",
+      "type": "boolean",
+      "editor": "checkbox",
+      "default": true,
+      "description": "Avoids YouTube bot-checks on datacenter IPs. Recommended."
+    }
+  },
+  "required": ["videos"]
+}

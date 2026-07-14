@@ -1,0 +1,35 @@
+{
+  "actorSpecification": 1,
+  "name": "transcriptd",
+  "title": "YouTube Transcript API for Agents (pay per success)",
+  "description": "Transcripts with timestamps (JSON/text/SRT). Charges per DELIVERED transcript only: no captions or dead video = no charge. Built for fleets: reliable at 1,000 videos/day.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "dockerfile": "./Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "views": {
+        "overview": {
+          "title": "Transcripts",
+          "transformation": {
+            "fields": ["video", "ok", "video_id", "language", "source", "transcript", "error"]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "video": {"label": "Video"},
+              "ok": {"label": "Delivered"},
+              "video_id": {"label": "Video ID"},
+              "language": {"label": "Language"},
+              "source": {"label": "Caption source"},
+              "transcript": {"label": "Transcript"},
+              "error": {"label": "Error (uncharged)"}
+            }
+          }
+        }
+      }
+    }
+  }
+}

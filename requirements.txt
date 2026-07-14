@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+yt-dlp
+httpx
+x402[fastapi,evm]
+cdp-sdk

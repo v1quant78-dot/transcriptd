@@ -1,0 +1,18 @@
+# app name/org set at `fly launch` — needs Omar's Fly account
+app = "transcriptd"
+primary_region = "iad"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = false   # x402 buyers won't tolerate cold starts
+  min_machines_running = 1
+
+[[mounts]]
+  source = "data"
+  destination = "/data"
+
+[env]
+  USAGE_PATH = "/data/usage.csv"
+  X402_NETWORK = "base"
+  # WALLET_ADDR set via `fly secrets set WALLET_ADDR=0x...` (Omar's receiving address)
