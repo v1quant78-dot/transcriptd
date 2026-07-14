@@ -1,0 +1,24 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      x402PrivateKey:
+        type: string
+        description: >-
+          EVM private key holding USDC on Base, used to pay $0.005 per
+          transcript via x402. Stays on your machine; never sent anywhere
+          except as payment signatures.
+      transcriptdUrl:
+        type: string
+        default: https://transcriptd.fly.dev
+        description: transcriptd endpoint base URL
+  commandFunction: |-
+    (config) => ({
+      command: 'python',
+      args: ['mcp/server.py'],
+      env: {
+        X402_PRIVATE_KEY: config.x402PrivateKey || '',
+        TRANSCRIPTD_URL: config.transcriptdUrl || 'https://transcriptd.fly.dev'
+      }
+    })
